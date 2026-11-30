@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Od mrocznego świata FromSoftware po ekstremalną fizykę w Robloxie</title>
+    <!-- Czcionka Inter z Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Reset i podstawowe ustawienia */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0d1117;
+            color: #e6edf3;
+            font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.7;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+
+        /* Górna nawigacja */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(13, 17, 23, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #30363d;
+            padding: 0.95rem 1.25rem;
+        }
+
+        .nav-container {
+            max-width: 1040px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .nav-brand {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 0.2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.35rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #8b949e;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .nav-links a.link-souls:hover {
+            color: #d4a359;
+        }
+
+        .nav-links a.link-roblox:hover {
+            color: #38bdf8;
+        }
+
+        /* Główny kontener */
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        /* Sekcja Hero */
+        header.hero {
+            padding: 3.75rem 0 2.75rem 0;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: #d4a359;
+            background: linear-gradient(90deg, rgba(212, 163, 89, 0.14), rgba(56, 189, 248, 0.14));
+            border: 1px solid #30363d;
+            padding: 0.4rem 0.95rem;
+            border-radius: 999px;
+            margin-bottom: 1.15rem;
+        }
+
+        .hero-badge span {
+            color: #38bdf8;
+        }
+
+        header.hero h1 {
+            font-size: 2.45rem;
+            line-height: 1.2;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 1.1rem;
+            letter-spacing: -0.02em;
+        }
+
+        header.hero p.hero-intro {
+            font-size: 1.05rem;
+            color: #c9d1d9;
+            max-width: 900px;
+            line-height: 1.75;
+        }
+
+        /* Główne sekcje (Karty) */
+        section.card {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 14px;
+            padding: 2.25rem;
+            margin-bottom: 2.25rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+        }
+
+        section.card-souls {
+            border-top: 3px solid #d4a359;
+        }
+
+        section.card-roblox {
+            border-top: 3px solid #38bdf8;
+        }
+
+        section.card-ai {
+            border-top: 3px solid #8b949e;
+        }
+
+        h2 {
+            font-size: 1.65rem;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        section.card-souls h2 {
+            color: #e6c280;
+        }
+
+        section.card-roblox h2 {
+            color: #7dd3fc;
+        }
+
+        p {
+            margin-bottom: 1.1rem;
+            color: #c9d1d9;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Siatka 2x2 dla gier FromSoftware */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.1rem;
+            margin-top: 1.35rem;
+        }
+
+        .game-item {
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-top: 2px solid #d4a359;
+            border-radius: 10px;
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-item h3 {
+            font-weight: 700;
+            font-size: 1.08rem;
+            color: #d4a359;
+            margin-bottom: 0.55rem;
+        }
+
+        .game-item p {
+            font-size: 0.95rem;
+            color: #c9d1d9;
+            margin-bottom: 0;
+        }
+
+        /* Wyróżniona ramka o Bloodborne (złoty pasek po lewej) */
+        .bloodborne-box {
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-left: 4px solid #d4a359;
+            border-radius: 10px;
+            padding: 1.35rem 1.45rem;
+            margin-top: 1.35rem;
+        }
+
+        .bloodborne-box h4 {
+            font-size: 1.08rem;
+            color: #d4a359;
+            margin-bottom: 0.45rem;
+        }
+
+        .bloodborne-box p {
+            font-size: 0.95rem;
+            color: #c9d1d9;
+            margin-bottom: 0;
+        }
+
+        /* Wyróżniony blok o wieżach (niebieski pasek po lewej) */
+        .tower-box {
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-left: 4px solid #38bdf8;
+            border-radius: 10px;
+            padding: 1.35rem 1.45rem;
+            margin-top: 1.35rem;
+            margin-bottom: 1.45rem;
+        }
+
+        .tower-box h4 {
+            font-size: 1.1rem;
+            color: #38bdf8;
+            margin-bottom: 0.5rem;
+        }
+
+        .tower-box p {
+            font-size: 0.96rem;
+            color: #e6edf3;
+            margin-bottom: 0;
+        }
+
+        /* Siatka 3 kart obok siebie dla własnych projektów z Roblox Studio */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.1rem;
+        }
+
+        .project-box {
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-top: 2px solid #38bdf8;
+            border-radius: 10px;
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-box h3 {
+            font-size: 1.05rem;
+            color: #38bdf8;
+            margin-bottom: 0.55rem;
+            line-height: 1.35;
+        }
+
+        .project-box p {
+            font-size: 0.94rem;
+            color: #c9d1d9;
+            margin-bottom: 0;
+        }
+
+        /* Sekcja Dokumentacji AI */
+        .ai-meta {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.85rem;
+            margin-bottom: 1.4rem;
+            padding-bottom: 1.4rem;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .ai-meta-item strong {
+            color: #ffffff;
+            display: block;
+            margin-bottom: 0.2rem;
+            font-size: 0.95rem;
+        }
+
+        .ai-meta-item p {
+            color: #c9d1d9;
+            font-size: 0.95rem;
+        }
+
+        .ai-meta-item p strong {
+            display: inline;
+            color: #ffffff;
+        }
+
+        .prompt-block {
+            margin-top: 1rem;
+        }
+
+        .prompt-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #8b949e;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        blockquote.prompt-quote {
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 0.95rem 1.15rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.88rem;
+            color: #e6edf3;
+            line-height: 1.6;
+        }
+
+        /* Stopka */
+        footer {
+            text-align: center;
+            padding: 1.75rem 1.25rem 3rem 1.25rem;
+            color: #8b949e;
+            font-size: 0.9rem;
+        }
+
+        /* Responsywność dla tabletów i telefonów */
+        @media (max-width: 820px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 720px) {
+            header.hero {
+                padding: 2.75rem 0 2rem 0;
+            }
+
+            header.hero h1 {
+                font-size: 1.85rem;
+            }
+
+            header.hero p.hero-intro {
+                font-size: 0.98rem;
+            }
+
+            section.card {
+                padding: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Górna nawigacja -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-brand">Moje gamingowe zajawki</a>
+            <div class="nav-links">
+                <a href="#fromsoftware" class="link-souls">FromSoftware</a>
+                <a href="#roblox" class="link-roblox">Roblox i fizyka</a>
+                <a href="#ai-info">Informacje o AI</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Nagłówek (Hero) -->
+        <header class="hero">
+            <span class="hero-badge">Moje gamingowe <span>zajawki</span></span>
+            <h1>Od mrocznego świata FromSoftware po ekstremalną fizykę w Robloxie</h1>
+            <p class="hero-intro">
+                Gram w najróżniejsze produkcje, ale to właśnie te dwa kompletnie różne światy wciągnęły mnie najbardziej. Z jednej strony mamy wymagające gry RPG od studia FromSoftware, w których trzeba wykuć każdy ruch na pamięć i samemu poskładać ukrytą fabułę. Z drugiej strony jest Roblox, który wbrew stereotypom i pozorom potrafi być o wiele trudniejszy niż słynące ze swojego poziomu trudności gry soulslike.
+            </p>
+        </header>
+
+        <!-- Sekcja 1: Gry studia FromSoftware i gatunek soulslike -->
+        <section id="fromsoftware" class="card card-souls">
+            <h2>Gry studia FromSoftware i gatunek soulslike</h2>
+            <p>
+                Soulslike to nie są zwykłe gry akcji, w których biegniesz przed siebie i klikasz jeden przycisk. To wymagające RPG akcji z gęstym, mrocznym klimatem i świetną, ukrytą historią, którą odkrywasz z opisów przedmiotów i obserwacji świata. Każdy boss to osobna lekcja cierpliwości, ale ten moment, kiedy po kilkudziesięciu próbach w końcu rozgryzasz jego ataki i wygrywasz, daje satysfakcję nie do opisania.
+            </p>
+
+            <!-- Siatka 4 kart (2x2 na większych ekranach) -->
+            <div class="games-grid">
+                <div class="game-item">
+                    <h3>Elden Ring (oraz Nightreign)</h3>
+                    <p>
+                        Od tego tytułu w ogóle zaczęła się moja przygoda z tym gatunkiem i do dziś to mój numer jeden. Ogromny, otwarty świat daje niesamowitą swobodę, bo jak utkniesz na jakimś bossie, to po prostu idziesz zwiedzać inną krainę i wracasz silniejszy. Ostatnio mega spodobała mi się też formuła Elden Ring Nightreign, gdzie wspólnie ze znajomymi walczy się z czasem i kolejnymi falami przeciwników.
+                    </p>
+                </div>
+
+                <div class="game-item">
+                    <h3>Dark Souls III</h3>
+                    <p>
+                        Zaraz za Elden Ringiem stawiam trójkę. Ma o wiele bardziej liniową budowę, ale tempo walki i klimat upadającego świata stoją tu na najwyższym poziomie. Ścieżka dźwiękowa i starcia z takimi bossami jak Bezimienny Król czy Gael to absolutny szczyt tego, co stworzyło FromSoftware.
+                    </p>
+                </div>
+
+                <div class="game-item">
+                    <h3>Sekiro: Shadows Die Twice</h3>
+                    <p>
+                        Tutaj nie schowasz się za tarczą i nie nabijesz sobie wyższego poziomu postaci, żeby było łatwiej. Cała walka opiera się na rytmie, refleksie i perfekcyjnym parowaniu mieczem. Jak już załapiesz ten flow, to pojedynki wyglądają jak scena z najlepszego filmu samurajskiego i czujesz, że wszystko zależy wyłącznie od Twoich rąk.
+                    </p>
+                </div>
+
+                <div class="game-item">
+                    <h3>Dark Souls I oraz Dark Souls II</h3>
+                    <p>
+                        W jedynkę grało mi się naprawdę dobrze, głównie przez genialnie zaprojektowaną mapę, w której wszystkie skróty łączą się w jedną całość. Dwójka była natomiast zdecydowanie najtrudniejszą przeprawą. Specyficzne sterowanie, dziwne hitboxy i całe tłumy przeciwników potrafiły nieźle dać w kość, ale ukończenie jej dało sporo satysfakcji.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Wyróżniona ramka ze złotym paskiem po lewej stronie -->
+            <div class="bloodborne-box">
+                <h4>A co z Bloodborne?</h4>
+                <p>
+                    Bardzo chciałbym kiedyś ograć Bloodborne, bo klimat wiktoriańskiego horroru wygląda obłędnie, ale niestety gra nigdy nie wyszła na PC. Nie mam konsoli i szczerze mówiąc uważam, że w dzisiejszych czasach to kompletnie zbędne urządzenie. Komputer daje po prostu masę świetnych funkcji, pełną kontrolę i możliwości, o jakich na konsoli można tylko pomarzyć.
+                </p>
+            </div>
+        </section>
+
+        <!-- Sekcja 2: Fizyka w Robloxie, wieże i własne projekty -->
+        <section id="roblox" class="card card-roblox">
+            <h2>Fizyka w Robloxie, wieże i własne projekty</h2>
+            
+            <p>
+                Większość osób kojarzy Robloxa z prostymi, kolorowymi gierkami nastawionymi na wyciąganie kasy od dzieciaków. Mnie kręci zupełnie inna strona tej platformy, czyli sam silnik fizyczny i to, jak można go wykorzystać w skomplikowanych grach zręcznościowych. Spędziłem mnóstwo godzin w produkcjach takich jak EToH (Eternal Towers of Hell) oraz TEA (The Eternal Abyss), gdzie TEA podkręca poprzeczkę i ma jeszcze o wiele wyższy poziom trudności. Liczy się tam znajomość fizyki postaci, precyzyjne ustawienie kamery i wyczucie każdego skoku co do milimetra.
+            </p>
+
+            <!-- Wyróżniony blok z błękitnym paskiem po lewej stronie -->
+            <div class="tower-box">
+                <h4>Czym są „wieże” i mój rekord w ToCR</h4>
+                <p>
+                    Wieże to rozbudowane platformówki podzielone na wiele pięter, w których nie ma żadnych punktów zapisu. Jeden głupi błąd na samej górze oznacza lot na sam dół i powtarzanie kilkunastu minut wspinaczki od zera, więc pod koniec serce wali jak szalone. Kiedy jednak w końcu dotrzesz na szczyt, gra zapisuje to jako permanentne osiągnięcie na koncie. Moim największym powodem do dumy jest ukończenie wieży ToCR (Tower of Champion's Road), która wymaga gigantycznej precyzji i opanowania nerwów.
+                </p>
+            </div>
+
+            <!-- Siatka 3 kart obok siebie dla własnych projektów z Roblox Studio -->
+            <div class="projects-grid">
+                <div class="project-box">
+                    <h3>Eksperymentalny bot z pomocą AI</h3>
+                    <p>
+                        Z ciekawości postanowiłem sprawdzić, gdzie właściwie leży granica możliwości silnika Robloxa. Z pomocą AI stworzyłem bota, który potrafi perfekcyjnie sterować postacią i wykorzystuje fizykę gry w stu procentach idealnie. Działa z taką precyzją, że bez problemu robi rzeczy, na które nie ma szans żaden człowiek, i jest setki razy lepszy od najlepszych graczy na świecie.
+                    </p>
+                </div>
+
+                <div class="project-box">
+                    <h3>Prowizoryczne gry geograficzne</h3>
+                    <p>
+                        Oprócz skakania robiłem też w Roblox Studio własne, prowizoryczne gierki geograficzne. Mechanika była prosta, ale wciągająca: na ekranie pojawiał się sam obrys kraju, flaga albo nazwa państwa, a zadaniem gracza było jak najszybsze kliknięcie właściwego miejsca na mapie albo wpisanie poprawnej odpowiedzi.
+                    </p>
+                </div>
+
+                <div class="project-box">
+                    <h3>Własne tory przeszkód i wieże obby</h3>
+                    <p>
+                        Budowałem również własne tory przeszkód oraz wieże obby, na których bawiłem się różnymi parametrami fizyki i testowałem możliwości wspomnianego bota. Dzięki temu mogłem na żywo sprawdzać limity możliwe do osiągnięcia przez człowieka oraz te, które wykona wyłącznie bot, takie jak najdłuższe możliwe skoki na krawędzi zasięgu czy skoki wymagające trafienia w jedną konkretną klatkę animacji (frame perfect).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sekcja 3: Dokumentacja AI -->
+        <section id="ai-info" class="card card-ai">
+            <h2>Informacje o wykorzystaniu AI</h2>
+
+            <div class="ai-meta">
+                <div class="ai-meta-item">
+                    <strong>Wykorzystany model:</strong>
+                    <p><strong>Gemini Hydrogen 4</strong></p>
+                </div>
+                <div class="ai-meta-item">
+                    <strong>Podział pracy:</strong>
+                    <p>Kod HTML oraz style CSS zostały wygenerowane przy pomocy modelu AI, natomiast całą treść merytoryczną, opisy gier oraz moich projektów napisałem samodzielnie.</p>
+                </div>
+            </div>
+
+            <div class="prompt-block">
+                <span class="prompt-label">Prompt 1:</span>
+                <blockquote class="prompt-quote">
+                    Stwórz prostą i czytelną stronę internetową w HTML i CSS z ciemnym motywem na temat moich dwóch gamingowych zajawek. Zostaw wyraźne miejsce na mój własny tekst o grach oraz projektach i podziel całość na przejrzyste sekcje.
+                </blockquote>
+            </div>
+
+            <div class="prompt-block">
+                <span class="prompt-label">Prompt 2:</span>
+                <blockquote class="prompt-quote">
+                    Dopasuj kolorystykę strony do dwóch klimatów: ciepłe złote akcenty dla gier fantasy oraz chłodny błękit dla sekcji technicznej o silniku fizycznym. Ułóż opisy ulubionych tytułów w równą siatkę kart.
+                </blockquote>
+            </div>
+
+            <div class="prompt-block">
+                <span class="prompt-label">Prompt 3:</span>
+                <blockquote class="prompt-quote">
+                    Popraw wygląd ramek na dole strony i dodaj estetyczną sekcję na informację o użytym modelu AI oraz promptach, tak żeby całość wyglądała jak schludny szkolny projekt bez zbędnych skryptów.
+                </blockquote>
+            </div>
+        </section>
+    </main>
+
+    <!-- Stopka -->
+    <footer>
+        Strona przygotowana na lekcję informatyki. Moje dwie gamingowe zajawki.
+    </footer>
+
+</body>
+</html>
